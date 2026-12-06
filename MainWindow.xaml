@@ -13,7 +13,7 @@
     <Grid Height="210" Width="568">
         <Button Name="btnFilePicker" Content="..." HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Click="btnFilePicker_Click" Width="37" Height="20" Background="WhiteSmoke"/>
         <Label Content="Pointer Offset Start" FontWeight="DemiBold" HorizontalAlignment="Left" Margin="10,45,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.548,0.772"/>
-        <Label Content="Hex address of the first character of target text's pointer" HorizontalAlignment="Left" Margin="10,62,0,0" VerticalAlignment="Top" Width="270" FontSize="10px"/>
+        <Label Content="Hex address of the first digit of the target text's pointer" HorizontalAlignment="Left" Margin="10,62,0,0" VerticalAlignment="Top" Width="270" FontSize="10px"/>
         <Label Content="Pointer Offset End" FontWeight="DemiBold" HorizontalAlignment="Left" Margin="292,44,0,0" VerticalAlignment="Top"/>
         <Label Content="Text Offset Start" FontWeight="DemiBold" HorizontalAlignment="Left" Margin="10,86,0,0" VerticalAlignment="Top"/>
         <Label Content="Text Offset End" FontWeight="DemiBold" HorizontalAlignment="Left" Margin="292,85,0,0" VerticalAlignment="Top"/>
@@ -31,8 +31,8 @@
         <Label Content="0x" HorizontalAlignment="Left" Margin="409,44,0,0" VerticalAlignment="Top"/>
         <Label Name="lblStatus" Content="Ready" HorizontalAlignment="Center" Margin="0,183,0,0" VerticalAlignment="Top" Width="566" RenderTransformOrigin="0.186,0.511" Height="27"/>
         <Button Content="Test" Visibility="Hidden" Background="WhiteSmoke"  HorizontalAlignment="Left" Margin="477,163,0,0" VerticalAlignment="Top" Click="btnTest_Click" Width="81"/>
-        <Label Content="Hex address of the last character of the last pointer" HorizontalAlignment="Left" Margin="292,62,0,0" VerticalAlignment="Top" Width="266" FontSize="10px"/>
-        <Label Content="Hex address of the first character of target text" HorizontalAlignment="Left" Margin="10,103,0,0" VerticalAlignment="Top" Width="270" FontSize="10px"/>
-        <Label Content="Hex address of the last character of target text" HorizontalAlignment="Left" Margin="292,102,0,0" VerticalAlignment="Top" Width="266" FontSize="10px"/>
+        <Label Content="Hex address of the last digit of the last pointer" HorizontalAlignment="Left" Margin="292,62,0,0" VerticalAlignment="Top" Width="266" FontSize="10px"/>
+        <Label Content="Hex address of the first character in the target text" HorizontalAlignment="Left" Margin="10,103,0,0" VerticalAlignment="Top" Width="270" FontSize="10px"/>
+        <Label Content="Hex address of the last character in the target text" HorizontalAlignment="Left" Margin="292,102,0,0" VerticalAlignment="Top" Width="266" FontSize="10px"/>
     </Grid>
 </Window>
