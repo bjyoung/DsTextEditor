@@ -73,9 +73,9 @@ namespace DsTextEditor {
 
             // Copy everything after the last address of the original text into the new array
             int oldTxtEndPos = HexOps.HexToInt(form.txtEnd);
-            sourceStartIndex = oldTxtEndPos;
-            destStartIndex = oldTxtEndPos + lengthDiff; // Plus one to not overwrite the last char of the new text
-            numCharsToCopy = fileHex.Length - oldTxtEndPos;
+            sourceStartIndex = oldTxtEndPos + 1;
+            destStartIndex = oldTxtInitPos + textHex.Length;
+            numCharsToCopy = (fileHex.Length - 1) - oldTxtEndPos;
             Array.Copy(fileHex, sourceStartIndex, newHex, destStartIndex, numCharsToCopy);
 
             return newHex;
@@ -88,7 +88,7 @@ namespace DsTextEditor {
         /// <returns>New hex array with updated pontiers</returns>
         public static string[] UpdatePointers(Form form, string[] fileHex) {
             string[] hexCopy = new string[fileHex.Length];
-            fileHex.CopyTo(hexCopy);
+            fileHex.CopyTo(hexCopy, 0);
             int currIndex = HexOps.HexToInt(form.pointerStart);
             int stopIndex = HexOps.HexToInt(form.pointerEnd);
             string? currPointerHex, newPointerHex;

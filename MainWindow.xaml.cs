@@ -92,11 +92,23 @@ namespace DsTextEditor {
         }
 
         private void btnTest_Click(object sender, RoutedEventArgs e) {
+            SetupTest2();
+        }
+
+        private void SetupTest1() {
             txtPointerOffsetStart.Text = "0000022C";
             txtPointerOffsetEnd.Text = "0000033B";
             txtOffsetStart.Text = "0000195A";
             txtOffsetEnd.Text = "00001975";
             txtNew.Text = "Fly to the horizon, etch your name into fate. SUNBURST!";
+        }
+
+        private void SetupTest2() {
+            txtPointerOffsetStart.Text = "0000015C";
+            txtPointerOffsetEnd.Text = "0000033B";
+            txtOffsetStart.Text = "00000AD3";
+            txtOffsetEnd.Text = "00000ADB";
+            txtNew.Text = "Sunburst";
         }
     }
 }
