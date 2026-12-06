@@ -46,6 +46,12 @@ namespace DsTextEditor {
                 return new Result(false, null);
             }
 
+            long fileSize = 0;
+
+            if (File.Exists(filePath)) {
+                fileSize = HexFile.GetFileSize(filePath);
+            }
+
             foreach (string? offset in offsets) {
                 if (String.IsNullOrEmpty(offset)) {
                     return new Result(false, "Missing offset");
@@ -54,6 +60,14 @@ namespace DsTextEditor {
                 if (!HexOps.IsHex(offset)) {
                     return new Result(false, "Offset must be hex value");
                 }
+
+                if (offset.Trim().StartsWith("-")) {
+                    return new Result(false, "Invalid offset (negative value)");
+                }
+
+                if (!OffsetWithinFile(offset, fileSize)) {
+                    return new Result(false, "Invalid offset (out of bounds)");
+                }
             }
 
             if (!HexOps.HexIsGreater(offsets[1], offsets[0]) || !HexOps.HexIsGreater(offsets[3], offsets[2])) {
@@ -61,6 +75,15 @@ namespace DsTextEditor {
             }
 
             return new Result(true);
+        }
+
+        /// <summary>
+        /// Checks if the hex address is a valid address in the file
+        /// </summary>
+        /// <returns></returns>
+        private bool OffsetWithinFile(string offset, long fileSize) {
+            int offsetIndex = HexOps.HexToInt(offset);
+            return offsetIndex >= 0 && offsetIndex <= fileSize - 1;
         }
 
         public int GetTextLengthDiff() {

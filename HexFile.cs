@@ -5,6 +5,45 @@ namespace DsTextEditor {
         private const string TEMP_FILE_NAME = "DsTextEditor_NewFile";
 
         /// <summary>
+        /// Get file as an array of hex values
+        /// </summary>
+        /// <returns></returns>
+        public static string[] FileToHex(string? filePath) {
+            if (String.IsNullOrEmpty(filePath)) {
+                return [];
+            }
+
+            long fileSize = GetFileSize(filePath);
+            string[] fileBytes = new string[fileSize];
+            int nextByte;
+
+            using (FileStream fs = new(filePath, FileMode.Open)) {
+                for (int i = 0; i < fileBytes.Length; i++) {
+                    nextByte = fs.ReadByte();
+
+                    if (nextByte == -1) {
+                        break;
+                    }
+
+                    fileBytes[i] = nextByte.ToString("X2");
+                }
+            }
+
+            return fileBytes;
+        }
+
+        /// <summary>
+        /// Get file size in bytes
+        /// </summary>
+        public static long GetFileSize(string? filePath) {
+            if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath)) {
+                return 0;
+            }
+
+            return new FileInfo(filePath).Length;
+        }
+
+        /// <summary>
         /// Create a copy of the hex array with the new text in it
         /// </summary>
         /// <param name="fileHex">File in hex form</param>

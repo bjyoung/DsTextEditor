@@ -1,5 +1,4 @@
-﻿using System.IO;
-using System.Text;
+﻿using System.Text;
 using System.Text.RegularExpressions;
 
 namespace DsTextEditor {
@@ -34,45 +33,6 @@ namespace DsTextEditor {
         /// <param name="y">Hex as string</param>
         public static int HexDiff(string? x, string? y) {
             return HexToInt(x) - HexToInt(y);
-        }
-
-        /// <summary>
-        /// Get file as an array of hex values
-        /// </summary>
-        /// <returns></returns>
-        public static string[] FileToHex(string? filePath) {
-            if (String.IsNullOrEmpty(filePath)) {
-                return [];
-            }
-
-            long fileSize = GetFileSize(filePath);
-            string[] fileBytes = new string[fileSize];
-            int nextByte;
-
-            using (FileStream fs = new(filePath, FileMode.Open)) {
-                for (int i = 0; i < fileBytes.Length; i++) {
-                    nextByte = fs.ReadByte();
-
-                    if (nextByte == -1) {
-                        break;
-                    }
-
-                    fileBytes[i] = nextByte.ToString("X2");
-                }
-            }
-
-            return fileBytes;
-        }
-
-        /// <summary>
-        /// Get file size in bytes
-        /// </summary>
-        private static long GetFileSize(string? filePath) {
-            if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath)) {
-                return 0;
-            }
-
-            return new FileInfo(filePath).Length;
         }
 
         /// <summary>

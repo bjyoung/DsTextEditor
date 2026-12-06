@@ -24,7 +24,7 @@
         <TextBox Name="txtOffsetStart" PreviewTextInput="PreviewOffsetInput" HorizontalAlignment="Left" Margin="150,90,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="130"/>
         <TextBox Name="txtOffsetEnd" PreviewTextInput="PreviewOffsetInput"  HorizontalAlignment="Left" Margin="428,90,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="130" RenderTransformOrigin="0.424,0.783"/>
         <TextBox Name="txtNew" HorizontalAlignment="Left" Margin="150,130,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="408"/>
-        <Button Content="Update" Background="WhiteSmoke"  HorizontalAlignment="Center" Margin="0,163,0,0" VerticalAlignment="Top" Click="btnUpdate_Click" Width="156"/>
+        <Button Content="Update" Background="WhiteSmoke"  HorizontalAlignment="Left" Margin="198,163,0,0" VerticalAlignment="Top" Click="btnUpdate_Click" Width="156"/>
         <Label Content="0x" HorizontalAlignment="Left" Margin="131,86,0,0" VerticalAlignment="Top"/>
         <Label Content="0x" HorizontalAlignment="Left" Margin="131,45,0,0" VerticalAlignment="Top"/>
         <Label Content="0x" HorizontalAlignment="Left" Margin="409,86,0,0" VerticalAlignment="Top"/>

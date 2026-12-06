@@ -41,7 +41,7 @@ namespace DsTextEditor {
                 return;
             }
 
-            string[] hex = HexOps.FileToHex(form.filePath);
+            string[] hex = HexFile.FileToHex(form.filePath);
             hex = HexFile.InsertText(form, hex);
             hex = HexFile.UpdatePointers(form, hex);
             HexFile.Save(hex);
