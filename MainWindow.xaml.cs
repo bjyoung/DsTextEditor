@@ -1,11 +1,43 @@
 ﻿using System.Windows;
 using System.Windows.Input;
+using DragDropEffects = System.Windows.DragDropEffects;
+using DragEventArgs = System.Windows.DragEventArgs;
+using DragEventHandler = System.Windows.DragEventHandler;
 
 namespace DsTextEditor {
     public partial class MainWindow : Window {
 
         public MainWindow() {
             InitializeComponent();
+            SetupDragDrop();
+        }
+
+        private void SetupDragDrop() {
+            this.AllowDrop = true;
+            this.DragEnter += new DragEventHandler(FormDragEnter);
+            this.Drop += new DragEventHandler(FormDragDrop);
+        }
+
+        private void FormDragEnter(object sender, DragEventArgs e) {
+            OnFileDragEnter(e);
+        }
+
+        private void FormDragDrop(object sender, DragEventArgs e) {
+            OnFileDragDrop(e);
+        }
+
+        private void OnFileDragEnter(DragEventArgs e) {
+            if (e.Data.GetDataPresent(System.Windows.DataFormats.FileDrop)) {
+                e.Effects = DragDropEffects.Copy;
+            }
+        }
+
+        private void OnFileDragDrop(DragEventArgs e) {
+            string[] files = (string[])e.Data.GetData(System.Windows.DataFormats.FileDrop);
+
+            if (files != null && files.Length > 0) {
+                txtFileName.Text = files[0];
+            }
         }
 
         private void btnFilePicker_Click(object sender, RoutedEventArgs e) {

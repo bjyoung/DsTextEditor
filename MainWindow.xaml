@@ -18,7 +18,7 @@
         <Label Content="Text Offset Start" FontWeight="DemiBold" HorizontalAlignment="Left" Margin="10,86,0,0" VerticalAlignment="Top"/>
         <Label Content="Text Offset End" FontWeight="DemiBold" HorizontalAlignment="Left" Margin="292,85,0,0" VerticalAlignment="Top"/>
         <Label Content="New Text" FontWeight="DemiBold" HorizontalAlignment="Left" Margin="10,127,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.022,0.566"/>
-        <TextBox Name="txtFileName" HorizontalAlignment="Left" Margin="64,10,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="494" Height="20"/>
+        <TextBox Name="txtFileName" HorizontalAlignment="Left" AllowDrop="True" Margin="64,10,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="494" Height="20"/>
         <TextBox Name="txtPointerOffsetStart" PreviewTextInput="PreviewOffsetInput" HorizontalAlignment="Left" Margin="150,49,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="130"/>
         <TextBox Name="txtPointerOffsetEnd" PreviewTextInput="PreviewOffsetInput" HorizontalAlignment="Left" Margin="428,48,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="130"/>
         <TextBox Name="txtOffsetStart" PreviewTextInput="PreviewOffsetInput" HorizontalAlignment="Left" Margin="150,90,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="130"/>
