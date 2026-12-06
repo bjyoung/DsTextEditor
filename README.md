@@ -2,14 +2,20 @@
 
 Tool for editing DS ROM text files.
 
+## How to Install
+
+1. Install [.NET Desktop Runtime 11.0.0](https://dotnet.microsoft.com/en-us/download/dotnet/11.0)
+1. Download [DsTextEditor.zip](https://github.com/bjyoung/DsTextEditor/releases) and unzip it
+
 ## Requirements
 
 1. Text file must be uncompressed
 1. Hex addresses pointing to each text must be in one group in the file and ordered sequentially
-1. Stored addresses are 6 characters long (Ex: 0x3C030000)
+1. Stored text addresses are 8 digits long (Ex: 0x3C030000)
 
 ## How to Use
 
+1. Run `DsTextEditor.exe`
 1. Select a decompressed DS text file
 1. Set `Pointer Offset Start` to the hex address where address pointing to the original text starts
 1. Set `Pointer Offset End` to the hex address at the end of all of the address section
