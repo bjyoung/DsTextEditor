@@ -16,6 +16,15 @@ namespace DsTextEditor {
             this.AllowDrop = true;
             this.DragEnter += new DragEventHandler(FormDragEnter);
             this.Drop += new DragEventHandler(FormDragDrop);
+
+            txtFileName.AllowDrop = true;
+            txtFileName.PreviewDragOver += new DragEventHandler(FormPreviewDragOver);
+            txtFileName.DragEnter += new DragEventHandler(FormDragEnter);
+            txtFileName.Drop += new DragEventHandler(FormDragDrop);
+        }
+
+        private void FormPreviewDragOver(object sender, DragEventArgs e) {
+            e.Handled = true;
         }
 
         private void FormDragEnter(object sender, DragEventArgs e) {

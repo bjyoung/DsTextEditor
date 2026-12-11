@@ -13,7 +13,7 @@
         ResizeMode="CanMinimize">
     <Grid Height="210" Width="568">
         <Button Name="btnFilePicker" Content="..." HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Click="btnFilePicker_Click" Width="37" Height="20" Background="WhiteSmoke"/>
-        <TextBox Name="txtFileName" HorizontalAlignment="Left" AllowDrop="True" Margin="64,10,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="494" Height="20"/>
+        <TextBox Name="txtFileName" HorizontalAlignment="Left" Margin="64,10,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="494" Height="20"/>
         <Label Content="Pointer Offset Start" FontWeight="DemiBold" HorizontalAlignment="Left" Margin="10,45,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.548,0.772"/>
         <Label Content="0x" HorizontalAlignment="Left" Margin="131,45,0,0" VerticalAlignment="Top"/>
         <TextBox Name="txtPointerOffsetStart" PreviewTextInput="PreviewOffsetInput" HorizontalAlignment="Left" Margin="150,49,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="130"/>
@@ -34,6 +34,5 @@
         <TextBox Name="txtNew" HorizontalAlignment="Left" Margin="150,130,0,0" TextWrapping="NoWrap" Text="" VerticalAlignment="Top" Width="408"/>
         <Button Content="Update" Background="WhiteSmoke"  HorizontalAlignment="Left" Margin="198,163,0,0" VerticalAlignment="Top" Click="btnUpdate_Click" Width="156"/>
         <Label Name="lblStatus" Content="Ready" HorizontalAlignment="Center" Margin="0,183,0,0" VerticalAlignment="Top" Width="566" RenderTransformOrigin="0.186,0.511" Height="27"/>
-        <Button Content="Test" Visibility="Hidden" Background="WhiteSmoke"  HorizontalAlignment="Left" Margin="477,163,0,0" VerticalAlignment="Top" Click="btnTest_Click" Width="81"/>
     </Grid>
 </Window>
