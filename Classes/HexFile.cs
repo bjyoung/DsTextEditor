@@ -114,7 +114,12 @@ namespace DsTextEditor {
             return hexCopy;
         }
 
-        public static void Save(string[] hex) {
+        /// <summary>
+        /// Save a hex file and prompt user for a save location
+        /// </summary>
+        /// <param name="hex">string array representing hex values of the new file</param>
+        /// <param name="filePath">Path to the user's selected file</param>
+        public static void Save(string[] hex, string? fileName) {
             // Convert updated hex array to bytes and save in a temporary file
             byte[][] newByteGroups = Array.ConvertAll(hex, hexStr => Convert.FromHexString(hexStr));
             byte[] newBytes = new byte[hex.Length];
@@ -131,6 +136,11 @@ namespace DsTextEditor {
             File.WriteAllBytes(TEMP_FILE_NAME, newBytes);
 
             SaveFileDialog saveDialog = new();
+
+            if (fileName != null) {
+                saveDialog.FileName = fileName;
+            }
+
             DialogResult dlgResult = saveDialog.ShowDialog();
 
             if (dlgResult == DialogResult.OK) {

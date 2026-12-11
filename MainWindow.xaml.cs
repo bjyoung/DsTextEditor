@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.IO;
+using System.Windows;
 using System.Windows.Input;
 using DragDropEffects = System.Windows.DragDropEffects;
 using DragEventArgs = System.Windows.DragEventArgs;
@@ -85,7 +86,8 @@ namespace DsTextEditor {
             string[] hex = HexFile.FileToHex(form.filePath);
             hex = HexFile.InsertText(form, hex);
             hex = HexFile.UpdatePointers(form, hex);
-            HexFile.Save(hex);
+            string? fileName = Path.GetFileName(form.filePath);
+            HexFile.Save(hex, fileName);
             UpdateStatus("Ready");
         }
 
@@ -98,26 +100,6 @@ namespace DsTextEditor {
                 txtEnd = txtOffsetEnd.Text,
                 newText = txtNew.Text
             };
-        }
-
-        private void btnTest_Click(object sender, RoutedEventArgs e) {
-            SetupTest2();
-        }
-
-        private void SetupTest1() {
-            txtPointerOffsetStart.Text = "0000022C";
-            txtPointerOffsetEnd.Text = "0000033B";
-            txtOffsetStart.Text = "0000195A";
-            txtOffsetEnd.Text = "00001975";
-            txtNew.Text = "Fly to the horizon, etch your name into fate. SUNBURST!";
-        }
-
-        private void SetupTest2() {
-            txtPointerOffsetStart.Text = "0000015C";
-            txtPointerOffsetEnd.Text = "0000033B";
-            txtOffsetStart.Text = "00000AD3";
-            txtOffsetEnd.Text = "00000ADB";
-            txtNew.Text = "Sunburst";
         }
     }
 }
