@@ -1,0 +1,26 @@
+# DS Text Editor Changelog
+
+This document tracks notables changes to the DS Text Editor
+
+---
+
+## 1.0.1
+
+### Changes
+
+- Allow drag-and-drop onto the file field
+- Save As dialog populates with the selected file's name
+- Remove window resize option
+
+---
+
+## 1.0.0
+
+### New
+
+- Initial app release
+  - Fill in fields to update an uncompressed DS text file and its address pointers
+  - On update, a new file is created with the edits and the user can pick where to save it
+  - Allows drag-and-drop onto any non-field area to fill in the file picker
+
+---
