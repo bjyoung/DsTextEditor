@@ -4,7 +4,7 @@ This document tracks notables changes to the DS Text Editor
 
 ---
 
-## 1.0.1
+## 1.1.0
 
 ### New
 
