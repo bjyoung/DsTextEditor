@@ -6,10 +6,16 @@ This document tracks notables changes to the DS Text Editor
 
 ## 1.0.1
 
-### Changes
+### New
 
+- Add text preview
+  - To see what the targetted text looks like
+  - Decodes bytes using ANSI (Windows-1252) format
 - Allow drag-and-drop onto the file field
 - Save As dialog populates with the selected file's name
+
+### Changes
+
 - Remove window resize option
 
 ---

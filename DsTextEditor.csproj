@@ -14,4 +14,8 @@
     <Content Include="DS Sprite.ico" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="11.0.1" />
+  </ItemGroup>
+
 </Project>

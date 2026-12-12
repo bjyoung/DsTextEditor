@@ -34,6 +34,30 @@ namespace DsTextEditor {
             return new Result(true, null);
         }
 
+        public bool IsTxtPreviewReady() {
+            bool isValidFile = !String.IsNullOrEmpty(filePath) && File.Exists(filePath);
+            bool hasTxtAddr = !String.IsNullOrEmpty(txtStart) && !String.IsNullOrEmpty(txtEnd);
+
+            if (!isValidFile || !hasTxtAddr) {
+                return false;
+            }
+
+            bool addrIsHex = HexOps.IsHex(txtStart) && HexOps.IsHex(txtEnd);
+
+            if (!addrIsHex) {
+                return false;
+            }
+
+            long fileSize = HexFile.GetFileSize(filePath);
+            int txtStartIndex = HexOps.HexToInt(txtStart);
+            int txtEndIndex = HexOps.HexToInt(txtEnd);
+
+            bool indexInFile = 0 <= txtStartIndex && txtStartIndex < fileSize && 0 <= txtEndIndex && txtEndIndex < fileSize;
+            bool addrInOrder = txtStartIndex < txtEndIndex;
+
+            return indexInFile && addrInOrder;
+        }
+
         private Result AreOffsetsValid() {
             string?[] offsets = [
                 pointerStart,
