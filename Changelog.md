@@ -10,6 +10,7 @@ This document tracks notables changes to the DS Text Editor
 
 - Add fixed height to text preview box
 - If an error occurs when calculating text preview, it defaults to being empty.
+- Improve error handling and response during file update
 
 ---
 

@@ -6,6 +6,7 @@ using System.Windows.Input;
 using DragDropEffects = System.Windows.DragDropEffects;
 using DragEventArgs = System.Windows.DragEventArgs;
 using DragEventHandler = System.Windows.DragEventHandler;
+using MessageBox = System.Windows.MessageBox;
 using Path = System.IO.Path;
 
 namespace DsTextEditor {
@@ -139,16 +140,22 @@ namespace DsTextEditor {
                 return;
             }
 
-            // Make updates to hex array
-            fileHex ??= HexFile.FileToHex(form.filePath);
-            string[] hex = HexFile.InsertText(form, fileHex);
-            hex = HexFile.UpdatePointers(form, hex);
+            try {
+                // Make updates to hex array
+                fileHex ??= HexFile.FileToHex(form.filePath);
+                string[] hex = HexFile.InsertText(form, fileHex);
+                hex = HexFile.UpdatePointers(form, hex);
 
-            // Trigger Save As dialog
-            string? fileName = Path.GetFileName(form.filePath);
-            HexFile.Save(hex, fileName);
+                // Trigger Save As dialog
+                string? fileName = Path.GetFileName(form.filePath);
+                HexFile.Save(hex, fileName);
 
-            UpdateStatus("Ready");
+                UpdateStatus("Ready");
+            } catch (Exception ex) {
+                UpdateStatus("Update error");
+                ShowError("Update error: " + ex.Message);
+            }
+
         }
 
         private Form GetForm() {
@@ -163,15 +170,23 @@ namespace DsTextEditor {
         }
 
         private void btnTest_Click(object sender, RoutedEventArgs e) {
-            setupTest1();
+            SetupTest1();
         }
 
-        private void setupTest1() {
+        private void SetupTest1() {
             txtPointerOffsetStart.Text = "0000022C";
             txtPointerOffsetEnd.Text = "0000033B";
             txtOffsetStart.Text = "00000019";
             txtOffsetEnd.Text = "00001975";
             txtNew.Text = "Hello";
+        }
+
+        private void ShowError(string error) {
+            string caption = "Update Error";
+            MessageBoxButton button = MessageBoxButton.OK;
+            MessageBoxImage icon = MessageBoxImage.Warning;
+            MessageBoxResult defaultResult = MessageBoxResult.OK;
+            MessageBox.Show(error, caption, button, icon, defaultResult);
         }
     }
 }
