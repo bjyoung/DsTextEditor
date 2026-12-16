@@ -121,7 +121,7 @@ namespace DsTextEditor {
                 // Update text preview
                 txtPreview.Text = fileText;
             } catch {
-                // Fail silently
+                txtPreview.Text = "";
             }
         }
 
@@ -160,6 +160,18 @@ namespace DsTextEditor {
                 txtEnd = txtOffsetEnd.Text,
                 newText = txtNew.Text
             };
+        }
+
+        private void btnTest_Click(object sender, RoutedEventArgs e) {
+            setupTest1();
+        }
+
+        private void setupTest1() {
+            txtPointerOffsetStart.Text = "0000022C";
+            txtPointerOffsetEnd.Text = "0000033B";
+            txtOffsetStart.Text = "00000019";
+            txtOffsetEnd.Text = "00001975";
+            txtNew.Text = "Hello";
         }
     }
 }

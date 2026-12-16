@@ -44,30 +44,31 @@
             <Setter Property="Width" Value="130" />
         </Style>
     </Window.Resources>
-    <Grid Height="242" Width="568">
-        <Button Name="btnFilePicker" Content="..." Margin="10,10,0,0" Click="btnFilePicker_Click" Width="37" Height="20" />
-        <TextBox Name="txtFileName" TextChanged="txtFileName_TextChanged" Margin="64,10,0,0" Text="" Width="494" Height="20"/>
+    <Grid Height="auto" Width="auto">
+        <Button Name="btnFilePicker" Content="..." Margin="15,14,0,0" Click="btnFilePicker_Click" Width="37" Height="20" />
+        <TextBox Name="txtFileName" TextChanged="txtFileName_TextChanged" Margin="67,14,0,0" Text="" Width="491" Height="20"/>
         <Label Style="{StaticResource FieldLabel}" Content="Pointer Offset Start" Margin="10,45,0,0" RenderTransformOrigin="0.548,0.772"/>
         <Label Content="0x" Margin="131,45,0,0" />
         <TextBox Style="{StaticResource Offset}" Name="txtPointerOffsetStart" PreviewTextInput="PreviewOffsetInput" Margin="150,49,0,0" />
-        <Label Style="{StaticResource FieldDesc}" Content="Hex address of the first digit of the target text's pointer" Margin="10,62,0,0" />
+        <Label Style="{StaticResource FieldDesc}" Content="Hex address of the first digit of target text's pointer" Margin="10,62,0,0" />
         <Label Style="{StaticResource FieldLabel}" Content="Pointer Offset End" Margin="292,44,0,0" />
         <Label Content="0x" Margin="409,44,0,0" />
         <TextBox Style="{StaticResource Offset}" Name="txtPointerOffsetEnd" PreviewTextInput="PreviewOffsetInput" Margin="428,48,0,0" />
-        <Label Style="{StaticResource FieldDesc}" Content="Hex address of the last digit of the last pointer" Margin="292,62,0,0" />
+        <Label Style="{StaticResource FieldDesc}" Content="Hex address of the last digit of last pointer" Margin="292,62,0,0" />
         <Label Style="{StaticResource FieldLabel}" Content="Text Offset Start" Margin="10,86,0,0" />
         <Label Content="0x" Margin="131,86,0,0" />
         <TextBox Style="{StaticResource Offset}" Name="txtOffsetStart" PreviewTextInput="PreviewOffsetInput" TextChanged="txtOffsetStart_TextChanged" Margin="150,90,0,0" />
-        <Label Style="{StaticResource FieldDesc}" Content="Hex address of the first character in the target text" Margin="10,103,0,0" />
+        <Label Style="{StaticResource FieldDesc}" Content="Hex address of the first character in target text" Margin="10,103,0,0" />
         <Label Style="{StaticResource FieldLabel}" Content="Text Offset End" Margin="292,85,0,0" />
         <Label Content="0x" Margin="409,86,0,0" />
         <TextBox Style="{StaticResource Offset}" Name="txtOffsetEnd" PreviewTextInput="PreviewOffsetInput" TextChanged="txtOffsetEnd_TextChanged" Margin="428,90,0,0" RenderTransformOrigin="0.424,0.783"/>
-        <Label Style="{StaticResource FieldDesc}" Content="Hex address of the last character in the target text" Margin="292,102,0,0" />
+        <Label Style="{StaticResource FieldDesc}" Content="Hex address of the last character in target text" Margin="292,102,0,0" />
         <Label Style="{StaticResource FieldLabel}" Content="Text Preview (ANSI)" Margin="10,127,0,0" RenderTransformOrigin="0.022,0.566"/>
-        <TextBox x:Name="txtPreview" IsReadOnly="True" HorizontalScrollBarVisibility="Hidden" Background="Silver" Margin="150,130,0,0" Text="" Width="408"/>
-        <Label Style="{StaticResource FieldLabel}" Content="New Text" Margin="10,155,0,0" RenderTransformOrigin="0.022,0.566"/>
-        <TextBox Name="txtNew" Margin="150,158,0,0" Text="" Width="408"/>
+        <TextBox x:Name="txtPreview" IsReadOnly="True" HorizontalScrollBarVisibility="Hidden" Background="Silver" Margin="150,130,0,0" Text="" Width="408" Height="18"/>
+        <Label Style="{StaticResource FieldLabel}" Content="New Text" Margin="10,156,0,0" RenderTransformOrigin="0.022,0.566"/>
+        <TextBox Name="txtNew" Margin="150,160,0,0" Text="" Width="408"/>
         <Button Content="Update" Margin="198,195,0,0" Click="btnUpdate_Click" Width="156"/>
         <Label Name="lblStatus" Content="Ready" Margin="0,215,0,0" Width="566" RenderTransformOrigin="0.186,0.511" Height="27"/>
+        <Button Content="Test" Visibility="Hidden" Margin="483,195,0,0" Click="btnTest_Click" Width="75"/>
     </Grid>
 </Window>

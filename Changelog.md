@@ -4,12 +4,21 @@ This document tracks notables changes to the DS Text Editor
 
 ---
 
+## 1.1.1
+
+### Changes
+
+- Add fixed height to text preview box
+- If an error occurs when calculating text preview, it defaults to being empty.
+
+---
+
 ## 1.1.0
 
 ### New
 
 - Add text preview
-  - To see what the targetted text looks like
+  - To see what the targeted text looks like
   - Decodes bytes using ANSI (Windows-1252) format
 - Allow drag-and-drop onto the file field
 - Save As dialog populates with the selected file's name
